@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chest X-Ray Disease Classification | ResNet50</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="badge">Deep Learning &bull; ResNet50 Transfer Learning</p>
+      <h1>Chest X-Ray Disease Classification</h1>
+      <p class="sub">Upload a chest X-ray and the model estimates which of five categories it most resembles:
+        {{ classes | join(", ") }}.</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>1. Upload X-ray</h2>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp" hidden>
+        <div id="dropText">
+          <div class="icon">&#8682;</div>
+          <p><strong>Drag &amp; drop</strong> an image here<br>or click to browse</p>
+          <small>PNG, JPG or BMP &middot; max 10 MB</small>
+        </div>
+        <img id="preview" alt="X-ray preview" hidden>
+      </div>
+      <div class="buttons">
+        <button id="predictBtn" class="btn primary" disabled>Predict</button>
+        <button id="anotherBtn" class="btn" type="button">Upload another</button>
+        <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+      </div>
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Result</h2>
+      <div id="placeholder" class="placeholder">The prediction will appear here.</div>
+      <div id="loader" class="loader" hidden><div class="spinner"></div><p>Analysing image&hellip;</p></div>
+      <div id="result" hidden>
+        <p class="label">Predicted class</p>
+        <div id="disease" class="disease"></div>
+        <p class="conf">Model confidence: <strong id="confidence"></strong></p>
+        <h3>Class probabilities</h3>
+        <div id="bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container disclaimer">
+    <strong>Educational project only.</strong> This tool is not a medical device and is not clinically validated.
+    It must never be used for diagnosis or treatment decisions. Consult a qualified doctor.
+    Confidence values are model scores, not the probability that a diagnosis is correct.
+  </footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

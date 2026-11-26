@@ -1,0 +1,30 @@
+# Dataset
+dataset/
+data/
+train/
+val/
+test/
+
+# Model weights
+models/*.pth
+models/*.pt
+*.pth
+*.pt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# Training results
+results/
+runs/
+
+# IDE
+.vscode/
+
+# Secrets
+.env
